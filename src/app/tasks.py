@@ -15,13 +15,17 @@ tasks = Blueprint("tasks", __name__)
 @tasks.get("/tasks")
 @login_required
 def dashboard():
+    #US5: View tasks
+    statement = db.select(Task).filter_by(user_id=current_user.id)
+    saved_tasks = db.session.scalars(statement).all()
+    return render_template("tasks.html", saved_tasks=saved_tasks)
+   
     
-    # US5: Load the signed-in user's saved tasks in Sprint 3.
-    return render_template("tasks.html")
 
 @tasks.post("/tasks/add")
 @login_required
 def add_task():
+    #US4: Add task
     title = request.form.get("title").strip()
     description = request.form.get("description", "").strip()
 
@@ -32,4 +36,16 @@ def add_task():
     db.session.add(task)
     db.session.commit()
     flash("Task added successfully!", "success")
+    return redirect(url_for("tasks.dashboard"))
+
+@tasks.post("/tasks/<int:task_id>/complete")
+@login_required
+def complete_task(task_id):
+    #US6: Mark task as completed
+    task = db.first_or_404(
+        db.select(Task).filter_by(id=task_id, user_id=current_user.id)
+    )
+    task.completed = True
+    db.session.commit()
+    flash("Task marked as complete!", "success")
     return redirect(url_for("tasks.dashboard"))

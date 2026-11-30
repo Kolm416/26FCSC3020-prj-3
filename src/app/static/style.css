@@ -63,7 +63,8 @@ h1 {
   font-weight: 600;
 }
 
-input {
+input,
+.account textarea {
   width: 100%;
   padding: 0.65rem 0.8rem;
   border: 1px solid #9b8da9;
@@ -120,4 +121,89 @@ button,
 :focus-visible {
   outline: 3px solid var(--purple);
   outline-offset: 3px;
+}
+
+.task-add {
+  margin: 1.5rem 0 1rem;
+}
+
+.task-add summary {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--purple);
+  border-radius: 0.4rem;
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.task-add summary::-webkit-details-marker {
+  display: none;
+}
+
+.task-add .account {
+  margin: 1rem 0;
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table th,
+.task-table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.task-table thead th {
+  border-bottom: 2px solid var(--ink);
+}
+
+.task-table th[scope="row"] {
+  overflow-wrap: anywhere;
+}
+
+.task-table small {
+  display: block;
+  margin-top: 0.25rem;
+  color: #615b68;
+  font-weight: normal;
+  white-space: pre-wrap;
+}
+
+.task-status {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  color: #615b68;
+  white-space: nowrap;
+}
+
+.task-status.is-complete {
+  color: #23704d;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.task-complete {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #7040ad;
+  background: transparent;
+  color: #7040ad;
+}
+
+.task-delete {
+  padding: 0.35rem 0.25rem;
+  background: transparent;
+  color: #615b68;
+  text-decoration: underline;
 }
