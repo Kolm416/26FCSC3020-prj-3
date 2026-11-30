@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}My tasks{% endblock %}
+
+{% block content %}
+  <h1>My tasks</h1>
+  <p>Signed in as <strong>{{ current_user.username }}</strong>.</p>
+
+  <details class="task-add">
+    <summary>Add a New Task</summary>
+    <form class="account" method="post" action="{{ url_for('tasks.add_task') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="title">Task Name:</label>
+    <input type= "text" id="title" name="title" maxlength="120" required>
+
+    <label for="description">Description(optional):</label>
+    <textarea id="description" name="description" rows="3"></textarea>
+  <button type="submit">Save task</button>
+    </form>
+  </details>
+
+  <table class="task-table" aria-label="My saved tasks">
+    <thead>
+      <tr>
+        <th scope="col">Task name</th>
+        <th scope="col">Status</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+  {% for task in saved_tasks %}
+    <tr>
+      <th scope="row">
+        {{ task.title }}
+        {% if task.description %}
+          <small>{{ task.description }}</small>
+        {% endif %}
+      </th>
+
+      <td>
+        {% if task.completed %}
+          <span class="task-status is-complete">Complete</span>
+        {% else %}
+          <span class="task-status">To do</span>
+        {% endif %}
+      </td>
+
+      <td>
+        <form class="task-actions" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          {% if not task.completed %}
+            <button class="task-complete" type="submit"
+                    formaction="{{ url_for('tasks.complete_task', task_id=task.id) }}">
+              Mark complete
+            </button>
+          {% endif %}
+
+          <button class="task-delete" type="submit"
+                  formaction="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+                  aria-label="Delete task: {{ task.title }}"
+                  title="Delete task">
+            <span class="trash-icon" aria-hidden="true"></span>
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr>
+      <td colspan="3">Your task list is empty.</td>
+    </tr>
+  {% endfor %}
+</tbody>
+  </table>
+ 
+{% endblock %}
