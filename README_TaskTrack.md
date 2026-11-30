@@ -98,18 +98,18 @@ Automated white-box and black-box testing was used to evaluate the functionality
 
 An isolated in-memory SQLite database was used to prevent the tests from modifying existing application data.
 
-White-Box Testing
+## White-Box Testing
 
 White-box testing focused on the internal logic and structure of the application, including task title validation, database operations, default task attributes, and task completion logic.
 
-Black-Box Testing
+## Black-Box Testing
 
 Black-box testing focused on the application's functionality from the user's perspective. Flask's test client was used to simulate user interactions and verify the expected results without examining internal database records.
 
-Black/White Box Tests:
+## Black/White Box Test Results:
 
 <img width="611" height="182" alt="BoxTests" src="https://github.com/user-attachments/assets/78eceb21-d6c2-4a93-8e58-da69e561e34b" />
 
-Coverage Test:
+## Coverage Test Results:
 
 <img width="515" height="266" alt="CoverageTest" src="https://github.com/user-attachments/assets/b78cdf89-ad2a-45ed-8fb8-7b82dd876a29" />
