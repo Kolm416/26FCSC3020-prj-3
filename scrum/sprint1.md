@@ -4,17 +4,17 @@ Date: 11/16/2026
 
 Participants: Juvia Archuleta, Leigha Lennon
 
-Goal Statement: Establish the project requirements, complete the initial project setup, and design the TaskTrack application.
+Goal Statement: Establish the project vision, define project requirements, create user stories and UML diagrams, and configure the GitHub repository for collaborative development.
 
 # Weekly Scrum
 
 Participants: Juvia Archuleta, Leigha Lennon
 
-Work focused on defining the project scope, creating user stories, establishing the GitHub repository, and completing the use case, class, and sequence diagrams.
+Work focused on defining the purpose and scope of TaskTrack, identifying application requirements, creating user stories with acceptance criteria, assigning story points, and developing the UML diagrams.
 
-Seven user stories were established and assigned a total of 16 story points. The project was divided into four sprints.
+Project planning assigned 1 point. GitHub repository setup assigned 2 points. User story development assigned 2 points. Use case diagram assigned 1 point. Class diagram assigned 2 points. Sequence diagram assigned 2 points.
 
-Messages were sent throughout the week as updates were made to keep each other informed.
+Messages were sent throughout the sprint as updates were made to keep each other informed.
 
 # Sprint Review
 
@@ -30,10 +30,12 @@ Date: 11/18/2026
 
 Participants: Juvia Archuleta, Leigha Lennon
 
-Completed stories: N/A – Planning and design phase
+Completed stories: N/A – Project planning and design
 
-Completed story points: 10
+Completed tasks: Project planning, GitHub repository setup, user story development, use case diagram, class diagram, and sequence diagram.
 
-Remaining project points: 27 out of 37
+Completed points: 10
 
-Result: Project planning, initial project setup, user stories, and UML diagrams were completed. The project was prepared for development in Sprint 2.
+Remaining project points: 27 of 37
+
+Result: Project planning and design were completed. The project requirements, user stories, acceptance criteria, UML diagrams, and development schedule were established. The GitHub repository and initial project structure were prepared for implementing user registration, login, and logout functionality in Sprint 2.
