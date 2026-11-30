@@ -89,6 +89,7 @@ User stories and technical tasks were assigned point estimates based on their ex
 |4|White-box testing, black-box testing, coverage report, Docker deployment, and final documentation|11/30/26|12/1/26|White-box testing, black-box testing, coverage report, Docker deployment, and final documentation|Verify application functionality, generate the HTML coverage report, test Docker deployment, complete the burndown chart, and finalize the README.|
 
 Burndown Chart:
+
 <img width="810" height="255" alt="BurndownChart" src="https://github.com/user-attachments/assets/b69cc980-2e6c-4654-8632-28fcc3e488c1" />
 
 # Testing (Sprint 4)
@@ -106,7 +107,9 @@ Black-Box Testing
 Black-box testing focused on the application's functionality from the user's perspective. Flask's test client was used to simulate user interactions and verify the expected results without examining internal database records.
 
 Black/White Box Tests:
+
 <img width="611" height="182" alt="BoxTests" src="https://github.com/user-attachments/assets/78eceb21-d6c2-4a93-8e58-da69e561e34b" />
 
 Coverage Test:
+
 <img width="515" height="266" alt="CoverageTest" src="https://github.com/user-attachments/assets/b78cdf89-ad2a-45ed-8fb8-7b82dd876a29" />
