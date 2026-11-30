@@ -29,42 +29,49 @@
       </tr>
     </thead>
     <tbody>
-      {% for task in saved_tasks %}
-        <tr>
-          <tr>
-  <th scope="row">
-    {{ task.title }}
-    {% if task.description %}
-      <small>{{ task.description }}</small>
-    {% endif %}
-  </th>
+  {% for task in saved_tasks %}
+    <tr>
+      <th scope="row">
+        {{ task.title }}
+        {% if task.description %}
+          <small>{{ task.description }}</small>
+        {% endif %}
+      </th>
 
-  <td>
-    {% if task.completed %}
-      <span class="task-status is-complete">Complete</span>
-    {% else %}
-      <span class="task-status">To do</span>
-    {% endif %}
-  </td>
+      <td>
+        {% if task.completed %}
+          <span class="task-status is-complete">Complete</span>
+        {% else %}
+          <span class="task-status">To do</span>
+        {% endif %}
+      </td>
 
-  <td>
-    <div class="task-actions">
-      {% if not task.completed %}
-        <form method="post"
-              action="{{ url_for('tasks.complete_task', task_id=task.id) }}">
+      <td>
+        <form class="task-actions" method="post">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button class="task-complete" type="submit">Mark complete</button>
+
+          {% if not task.completed %}
+            <button class="task-complete" type="submit"
+                    formaction="{{ url_for('tasks.complete_task', task_id=task.id) }}">
+              Mark complete
+            </button>
+          {% endif %}
+
+          <button class="task-delete" type="submit"
+                  formaction="{{ url_for('tasks.delete_task', task_id=task.id) }}"
+                  aria-label="Delete task: {{ task.title }}"
+                  title="Delete task">
+            <span class="trash-icon" aria-hidden="true"></span>
+          </button>
         </form>
-      {% endif %}
-    </div>
-  </td>
-</tr>
-      {% else %}
-        <tr>
-          <td colspan="3">Your task list is empty.</td>
-        </tr>
-      {% endfor %}
-    </tbody>
+      </td>
+    </tr>
+  {% else %}
+    <tr>
+      <td colspan="3">Your task list is empty.</td>
+    </tr>
+  {% endfor %}
+</tbody>
   </table>
  
 {% endblock %}

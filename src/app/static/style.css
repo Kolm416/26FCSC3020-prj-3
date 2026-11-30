@@ -202,8 +202,49 @@ button,
 }
 
 .task-delete {
-  padding: 0.35rem 0.25rem;
-  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid #9b95a1;
+  border-radius: 0.35rem;
+  background: white;
   color: #615b68;
-  text-decoration: underline;
+}
+
+.task-delete:hover {
+  background: #f4f0fa;
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.trash-icon {
+  position: relative;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-top: 0.25rem;
+  border-radius: 0 0 0.15rem 0.15rem;
+  background: currentColor;
+}
+
+.trash-icon::before,
+.trash-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+
+.trash-icon::before {
+  top: -0.2rem;
+  width: 0.85rem;
+  height: 0.125rem;
+}
+
+.trash-icon::after {
+  top: -0.325rem;
+  width: 0.3rem;
+  height: 0.125rem;
 }
