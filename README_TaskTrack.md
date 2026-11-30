@@ -110,6 +110,6 @@ Black-box testing focused on the application's functionality from the user's per
 
 <img width="611" height="182" alt="BoxTests" src="https://github.com/user-attachments/assets/78eceb21-d6c2-4a93-8e58-da69e561e34b" />
 
-## Coverage Test Results:
+## Test Coverage Results:
 
 <img width="515" height="266" alt="CoverageTest" src="https://github.com/user-attachments/assets/b78cdf89-ad2a-45ed-8fb8-7b82dd876a29" />
