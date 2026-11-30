@@ -5,13 +5,6 @@ Student(s): Juvia Archuleta, Leigha Lennon
 Description: Project 3 - TaskTrack
 '''
 
-"""
-CSC3020 - Software Engineering Fundamentals
-Instructor: Thyago Mota
-Student(s): Juvia Archuleta, Leigha Lennon
-Description: Sprint 2 registration, login, and logout routes.
-"""
-
 from flask import (Blueprint, flash, redirect, render_template, request, session, url_for)
 from flask_login import current_user, login_required, login_user, logout_user
 from sqlalchemy.exc import IntegrityError
