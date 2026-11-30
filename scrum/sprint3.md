@@ -26,7 +26,7 @@ Reviewed US4, US5, US6, and US7, including task creation, viewing tasks, marking
 
 # Sprint Retrospective
 
-Date: N/A
+Date: 11/29/2026
 
 Participants: Juvia Archuleta, Leigha Lennon
 
