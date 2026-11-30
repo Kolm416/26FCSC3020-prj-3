@@ -28,7 +28,7 @@ Reviewed the Docker configuration, UML diagrams, Scrum documentation, burndown c
 
 # Sprint Retrospective
 
-Date: 
+Date: 12/01/2026
 
 Participants: Juvia Archuleta, Leigha Lennon
 
