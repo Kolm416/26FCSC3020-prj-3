@@ -5,5 +5,15 @@
 {% block content %}
   <h1>My tasks</h1>
   <p>Signed in as <strong>{{ current_user.username }}</strong>.</p>
-  <p>Your task list is empty.</p>
+  <form class="account" method="post" action="{{ url_for('tasks.add_task') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="title">Task title:</label>
+    <input type="title" name="title" maxlength="120" required>
+    
+    <label for="description">Description(optional):</label>
+    <textarea id="description" name="description" rows="3"></textarea>
+  
+    <button type="submit">Add task</button>
+  </form>
 {% endblock %}

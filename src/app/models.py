@@ -22,3 +22,12 @@ class User(db.Model, UserMixin):
     #US2: Check password against hash
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
+
+class Task(db.Model):
+    #task owned by a user
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(120), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    completed = db.Column(db.Boolean, default=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
