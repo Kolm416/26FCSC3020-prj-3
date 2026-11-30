@@ -1,6 +1,6 @@
 # Sprint Planning
 
-Date: 11/23/2026
+Date: 11/24/2026
 
 Participants: Juvia Archuleta, Leigha Lennon
 
