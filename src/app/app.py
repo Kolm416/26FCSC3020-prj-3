@@ -8,13 +8,14 @@ Description: Project 3 - TaskTrack
 import os
 import secrets
 
-from flask import Flask, redirect, render_template, url_for
+from flask import Flask, redirect, url_for
 from flask_login import LoginManager
 from flask_wtf.csrf import CSRFProtect
 
 from .auth import auth
 from .models import db, User
 from .tasks import tasks
+
 
 def create_app():
     app = Flask(__package__)

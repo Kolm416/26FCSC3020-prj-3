@@ -5,7 +5,14 @@ Student(s): Juvia Archuleta, Leigha Lennon
 Description: Project 3 - TaskTrack
 '''
 
-from flask import (Blueprint, flash, redirect, render_template, request, session, url_for)
+from flask import (
+    Blueprint,
+    flash,
+    redirect,
+    render_template,
+    request, session,
+    url_for,
+)
 from flask_login import current_user, login_required, login_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
@@ -16,7 +23,7 @@ auth = Blueprint("auth", __name__)
 
 @auth.route("/register", methods=["GET", "POST"])
 def register():
-    #US1: Create an account and direct the new user to the login page
+    # US1: Create an account and direct the new user to the login page
     if current_user.is_authenticated:
         return redirect(url_for("tasks.dashboard"))
 
@@ -45,7 +52,7 @@ def register():
 
 @auth.route("/login", methods=["GET", "POST"])
 def login():
-    #US2: Sign in with valid credentials and open the user's task page.
+    # US2: Sign in with valid credentials and open the user's task page.
     if current_user.is_authenticated:
         return redirect(url_for("tasks.dashboard"))
 
@@ -54,11 +61,13 @@ def login():
 
     username = request.form.get("username", "").strip()
     password = request.form.get("password", "")
-    user = db.session.execute(db.select(User).filter_by(username=username)).scalar_one_or_none()
+    user = db.session.execute(
+        db.select(User).filter_by(username=username)
+    ).scalar_one_or_none()
 
     if user is None or not user.check_password(password):
         flash("Invalid username or password.")
-        return render_template("login.html")   
+        return render_template("login.html")
     session.clear()
     login_user(user)
     return redirect(url_for("tasks.dashboard"))
@@ -67,7 +76,7 @@ def login():
 @auth.post("/logout")
 @login_required
 def logout():
-    #US3: End the user's session and return them to the login page.
+    # US3: End the user's session and return them to the login page.
     logout_user()
     session.clear()
     flash("You have logged out.")
