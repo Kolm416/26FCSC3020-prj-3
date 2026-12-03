@@ -1,0 +1,31 @@
+' CSC3020 - Software Engineering Fundamentals
+' Instructor: Thyago Mota
+' Student(s): Juvia Archuleta, Leigha Lennon
+' Description: Project 3 - TaskTrack
+
+title TaskTrack - Class Diagram
+
+@startuml
+
+class UserMixin
+
+class User {
+    +id: Integer
+    +username: String(32)
+    +password_hash: String(128)
+    +set_password(password)
+    +check_password(password): Boolean
+}
+
+class Task {
+    +id: Integer
+    +title: String(120)
+    +description: Text
+    +completed: Boolean
+    +user_id: Integer
+}
+
+UserMixin <|-- User
+User "1" -- "0..*" Task : owns
+
+@enduml
